@@ -9,11 +9,7 @@ A metronome for the macOS menu bar. Close the menu and the beat keeps playing, w
 1. Download `Metronome.zip` from the [latest release](https://github.com/waldekmastykarz/metronome/releases/latest) and unzip it.
 2. Drag `Metronome.app` to **Applications** and open it. It runs on Apple silicon and Intel Macs with macOS 15 or later.
 
-The app is signed locally and isn't notarized by Apple, so macOS blocks it the first time. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to Metronome. Or run this once after copying the app to Applications:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Metronome.app
-```
+The app is signed with a Developer ID certificate and notarized by Apple. The first time you open it, macOS asks you to confirm that you want to open an app downloaded from the internet.
 
 ## Build and run
 
