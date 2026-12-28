@@ -12,4 +12,5 @@ done
 lipo -create "$tmp/arm64" "$tmp/x86_64" -output "$contents/MacOS/Metronome"
 cp Info.plist "$contents/"
 cp Metronome.icns "$contents/Resources/"
-codesign --force --sign - "$contents/.."
+# Set SIGN_IDENTITY to a Developer ID Application identity for a notarizable build.
+codesign --force --sign "${SIGN_IDENTITY:--}" ${SIGN_IDENTITY:+--options runtime --timestamp} "$contents/.."
